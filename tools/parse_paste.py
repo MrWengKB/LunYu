@@ -18,7 +18,7 @@ SUP = "¹²³⁴⁵"
 def bare(text):
     """回傳去標點後的字串及各字在原文的位置。"""
     pos = [i for i, ch in enumerate(text) if ch.isalnum() and ch not in SUP and not ch.isdigit()]
-    return "".join(text[i] for i in pos).translate(str.maketrans("悌巳已尢", "弟己己尤")), pos
+    return "".join(text[i] for i in pos).translate(str.maketrans("悌巳已尢灶太栢", "弟己己尤竈大柏")), pos
 
 
 def split_quotes(body, original):
@@ -63,7 +63,10 @@ def parse(raw):
     blocks = re.split(r"^\d+ 打開字典[^\n]*\n", raw, flags=re.M)[1:]
     chapters = []
     for n, block in enumerate(blocks, 1):
-        head, english = re.split(r"^[A-Z][a-z]+ [A-Z][a-z]+:\s*$", block, flags=re.M)
+        split = re.split(r"^[A-Z][a-z]+ [A-Z][a-z]+:\s*$", block, flags=re.M)
+        head, english = split if len(split) == 2 else (block, "")
+        if not english:
+            print(f"第 {n} 章缺英譯", file=sys.stderr)
         lines = [l.strip() for l in head.split("\n") if l.strip()]
         foot = []
         # 最後一段：獨立的原文行，其後可能有校記
@@ -71,7 +74,7 @@ def parse(raw):
             foot.insert(0, lines.pop())
         original = lines.pop()
         tail = english.strip().split("\n")
-        while re.match(r"^\d\. ", tail[-1]):
+        while re.match(r"^\d\. ", tail[-1] if tail else ""):
             foot.append(tail.pop().strip())
         english = "\n".join(l for l in tail if l.strip())
         sections = []
