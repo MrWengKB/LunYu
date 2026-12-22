@@ -44,6 +44,7 @@ rt { font-family: var(--sans); font-size: 0.48em; line-height: 1.15; color: var(
 .chapter-item .chapter-text { margin-bottom: 0; }
 .chapter-num { font: 0.76rem var(--sans); color: var(--accent); }
 .chapter-text { margin: 0.2rem 0 0.6rem; font-size: var(--text-size); line-height: 2.4; letter-spacing: 0.06em; }
+body[data-book] .chapter-text { font-weight: 700; }
 .toggle-row { display: flex; flex-wrap: wrap; gap: 0.45rem; line-height: 1; }
 .toggle-btn { --tone: #1e6b6b; display: inline-flex; align-items: center; gap: 0.28rem; border: 1px solid var(--tone); background: rgba(255, 253, 248, 0.72); color: var(--tone); border-radius: 999px; padding: 0.2rem 0.7rem; font: 0.76rem/1.35 var(--sans); letter-spacing: 0.04em; cursor: pointer; }
 .toggle-btn.notes, .panel.notes { --tone: #5a3d7a; }
