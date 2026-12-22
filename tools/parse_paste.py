@@ -90,6 +90,10 @@ def parse(raw):
                 sections[-1]["notes"].append(line)
             else:
                 sections[-1]["body"] += line
+        # 頁面偶將下一章的朱注一併展開：同章有兩段朱注時，只留引及本章原文者
+        head = bare(original)[0][:4]
+        if sum(s["source"].startswith("朱熹") for s in sections) > 1:
+            sections = [s for s in sections if not s["source"].startswith("朱熹") or head in bare(s["body"])[0]]
         notes = []
         for s in sections:
             body = re.sub(r"」1千乘", "」¹千乘", s["body"])
