@@ -7,7 +7,11 @@ ROOT = Path(__file__).resolve().parent.parent
 BOOKS = json.loads((ROOT / "data/analects.json").read_text(encoding="utf-8"))["books"]
 
 
-def page(title, book, crumb, body):
+CREDIT = """
+  <footer class="site-footer">原文與注疏錄自<a href="http://ctext.org/zh">中國哲學書電子化計劃</a>；現代文：中國哲學書電子化計劃網站；英譯：James Legge, <cite>The Chinese Classics</cite>, Vol. 1 (1861)。</footer>"""
+
+
+def page(title, book, crumb, body, footer=""):
     attr = f' data-book="{book}"' if book else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -37,7 +41,7 @@ def page(title, book, crumb, body):
   </header>
   <main class="content-wrap">
 {body}
-  </main>
+  </main>{footer}
   <script src="js/app.js"></script>
 </body>
 </html>
@@ -71,4 +75,4 @@ for i, b in enumerate(BOOKS):
       {nav(nxt, "下一篇 →", "next")}
     </nav>"""
     crumb = f'<a href="./">論語</a><span class="sep">›</span><strong>{b["title"]}</strong>'
-    (ROOT / f'{b["id"]:02d}.html').write_text(page(f'{b["title"]} — 論語', b["id"], crumb, body), encoding="utf-8")
+    (ROOT / f'{b["id"]:02d}.html').write_text(page(f'{b["title"]} — 論語', b["id"], crumb, body, CREDIT if b["chapters"] else ""), encoding="utf-8")

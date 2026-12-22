@@ -61,3 +61,9 @@ rt { font-family: var(--sans); font-size: 0.48em; line-height: 1.15; color: var(
 .nav-btn.next { text-align: right; }
 .nav-btn.disabled { opacity: 0.35; }
 .nav-name { font: 600 1rem/2.2 var(--serif); color: var(--ink); }
+.commentary + .commentary { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px dashed var(--rule); }
+.commentary h2 { margin: 0 0 0.5rem; font-size: 0.95rem; color: var(--tone); }
+.commentary p { color: var(--muted); }
+.quote { color: var(--ink); }
+.panel .footnote, .footnote { font-size: 0.8rem; color: var(--subtle); }
+.site-footer { max-width: 780px; margin: 0 auto 1.25rem; padding: 0 1rem; text-align: center; font: 0.76rem var(--sans); color: var(--muted); }

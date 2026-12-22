@@ -26,8 +26,28 @@
     }
   }
 
-  const paragraphs = (value) =>
-    [].concat(value || []).map((p) => `<p>${esc(p)}</p>`).join("");
+  const footnotes = (list, label = "") =>
+    (list || []).map((f) => `<p class="footnote">${label}${esc(f)}</p>`).join("");
+
+  // 注文中引錄的原文（q）另起一段並加粗，其後接注語（n）
+  function commentary(note) {
+    const groups = [];
+    for (const [kind, text] of note.parts) {
+      if (kind === "q" || !groups.length) groups.push("");
+      groups[groups.length - 1] +=
+        kind === "q"
+          ? `<strong class="quote">${esc(text)}</strong>`
+          : esc(text).replace(/(?!^)(?=○(正義曰|注))/g, "</p><p>");
+    }
+    const body = groups.map((g) => `<p>${g}</p>`).join("");
+    return `<section class="commentary"><h2>${esc(note.source)}</h2>${body}${footnotes(note.footnotes)}</section>`;
+  }
+
+  function panelContent(key, c) {
+    if (key === "notes") return (c.notes || []).map(commentary).join("") || "<p>（未收錄）</p>";
+    if (key === "modern") return c.modern ? `<p>${esc(c.modern)}</p>` : "<p>現代文尚未提供。</p>";
+    return c.english ? `<p>${esc(c.english)}</p>` : '<p lang="zh-Hant">（未收錄）</p>';
+  }
 
   // 網址無 #cN 時列出全篇各章（僅原文）；#cN 顯示該章及三個開關
   function renderChapters() {
@@ -50,11 +70,11 @@
     ).join("");
     const panels = TOGGLES.map((t) => {
       const lang = t.key === "english" ? ' lang="en"' : "";
-      return `<div class="panel ${t.key}" id="p-${t.key}"${lang} hidden>${paragraphs(c[t.key]) || '<p lang="zh-Hant">（未收錄）</p>'}</div>`;
+      return `<div class="panel ${t.key}" id="p-${t.key}"${lang} hidden>${panelContent(t.key, c)}</div>`;
     }).join("");
     const step = (m, label, cls) =>
       chapters[m - 1] ? `<a class="nav-btn ${cls}" href="#c${m}">${label}</a>` : `<span class="nav-btn ${cls} disabled">${label}</span>`;
-    box.innerHTML = `<article class="chapter"><span class="chapter-num">第 ${n} 章</span><p class="chapter-text py">${esc(c.text)}</p><div class="toggle-row">${buttons}</div>${panels}</article><nav class="page-nav chapter-nav" aria-label="上下章">${step(n - 1, "← 上一章", "prev")}<a class="nav-btn home" href="#">本篇各章</a>${step(n + 1, "下一章 →", "next")}</nav>`;
+    box.innerHTML = `<article class="chapter"><span class="chapter-num">第 ${n} 章</span><p class="chapter-text py">${esc(c.text)}</p>${footnotes(c.textFootnotes, "校記：")}<div class="toggle-row">${buttons}</div>${panels}</article><nav class="page-nav chapter-nav" aria-label="上下章">${step(n - 1, "← 上一章", "prev")}<a class="nav-btn home" href="#">本篇各章</a>${step(n + 1, "下一章 →", "next")}</nav>`;
     annotate();
   }
 
