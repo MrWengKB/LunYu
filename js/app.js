@@ -37,7 +37,7 @@
       groups[groups.length - 1] +=
         kind === "q"
           ? `<strong class="quote">${esc(text)}</strong>`
-          : esc(text).replace(/(?!^)(?=○(正義曰|注))/g, "</p><p>");
+          : esc(text).replace(/(?!^)(?=○(正義曰|注)|【疏】)/g, "</p><p>");
     }
     const body = groups.map((g) => `<p>${g}</p>`).join("");
     return `<section class="commentary"><h2>${esc(note.source)}</h2>${body}${footnotes(note.footnotes)}</section>`;
