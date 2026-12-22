@@ -8,7 +8,7 @@ BOOKS = json.loads((ROOT / "data/analects.json").read_text(encoding="utf-8"))["b
 
 
 CREDIT = """
-  <footer class="site-footer">原文與注疏錄自<a href="http://ctext.org/zh">中國哲學書電子化計劃</a>；現代文：中國哲學書電子化計劃網站；英譯：James Legge, <cite>The Chinese Classics</cite>, Vol. 1 (1861)。</footer>"""
+  <footer class="site-footer">原文與注疏錄自<a href="http://ctext.org/zh">中國哲學書電子化計劃</a>；現代文：中國哲學書電子化計劃網站（本站有校改）；英譯：James Legge, <cite>The Chinese Classics</cite>, Vol. 1 (1861)。</footer>"""
 
 
 def page(title, book, crumb, body, footer=""):
