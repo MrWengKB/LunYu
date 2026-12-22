@@ -59,11 +59,11 @@ def split_quotes(body, original):
 
 
 def parse(raw):
-    raw = html.unescape(raw).replace("\r", "")
+    raw = html.unescape(raw).replace("\r", "").split("\nURN:")[0]
     blocks = re.split(r"^\d+ 打開字典[^\n]*\n", raw, flags=re.M)[1:]
     chapters = []
     for n, block in enumerate(blocks, 1):
-        split = re.split(r"^[A-Z][a-z]+ [A-Z][a-z]+:\s*$", block, flags=re.M)
+        split = re.split(r"^[A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)+:\s*$", block, flags=re.M)
         head, english = split if len(split) == 2 else (block, "")
         if not english:
             print(f"第 {n} 章缺英譯", file=sys.stderr)
@@ -81,7 +81,8 @@ def parse(raw):
         for line in lines:
             m = HEAD.match(line)
             if m:
-                assert int(m[2]) == n, (n, line)
+                # 朱熹本分章偶與注疏本不同（如公冶長首兩章合一），只核對注疏編號
+                assert m[1] == "四書章句集注" or int(m[2]) == n, (n, line)
                 source = "朱熹《四書章句集注》" if m[1] == "四書章句集注" else (
                     "《論語注疏》何晏集解" if m[3] == "1" else "《論語注疏》邢昺疏")
                 sections.append({"source": source, "body": "", "notes": []})

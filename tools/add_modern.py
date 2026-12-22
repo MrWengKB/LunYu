@@ -23,8 +23,9 @@ chapters = data["books"][int(sys.argv[2]) - 1]["chapters"]
 blocks = re.split(r"^\d+ 打開字典", raw, flags=re.M)[1:]
 assert len(blocks) == len(chapters), (len(blocks), len(chapters))
 for n, (block, chapter) in enumerate(zip(blocks, chapters), 1):
-    first, second = [l for l in block.split("\n") if l.strip()][:2]
-    original, modern = (l.split("\t")[-1].strip() for l in (first, second))
+    # 去掉欄目名（如「公冶長:」）與功能列，餘下依次為原文、現代文
+    cells = [l.split("\t")[-1].strip() for l in block.split("\n")]
+    original, modern = [c for c in cells if c and not c.endswith((":", "更多訊息"))][:2]
     assert key(original) == key(chapter["text"]), f"第 {n} 章原文不符"
     chapter["modern"] = modern
 rows = ",\n".join("    " + json.dumps(b, ensure_ascii=False, separators=(",", ":")) for b in data["books"])
