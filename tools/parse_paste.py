@@ -18,7 +18,7 @@ SUP = "¹²³⁴⁵"
 def bare(text):
     """回傳去標點後的字串及各字在原文的位置。"""
     pos = [i for i, ch in enumerate(text) if ch.isalnum() and ch not in SUP and not ch.isdigit()]
-    return "".join(text[i] for i in pos).translate(str.maketrans("悌巳已", "弟己己")), pos
+    return "".join(text[i] for i in pos).translate(str.maketrans("悌巳已尢", "弟己己尤")), pos
 
 
 def split_quotes(body, original):
@@ -38,7 +38,7 @@ def split_quotes(body, original):
             b += 1
         while a > 0 and body[a - 1] in "「『":
             a -= 1
-        lead = re.search(r"(子曰|有子曰|曾子曰|子夏曰|子貢曰)：「?$", body[:a])
+        lead = re.search(r"(子曰|有子曰|曾子曰|子夏曰|子貢曰|哀公問曰|孔子對曰|樊遲曰)：「?$", body[:a])
         if lead:
             a = lead.start()
         # 只相隔標點的引文併為一段
