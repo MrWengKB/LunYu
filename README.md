@@ -7,12 +7,13 @@
 
 ## 目前狀態
 
-已收錄〈學而〉十六章（現代文尚缺），其餘十九篇待補。文字由手動複製的頁面整理，不以程式抓取 ctext.org。
+已收錄〈學而〉十六章，其餘十九篇待補。文字由手動複製的頁面整理，不以程式抓取 ctext.org。
 
 ## 結構
 
 - `data/analects.json`：各篇章節，每章含 `text`、`notes`（出處與引文／注語分段）、`modern`、`english`
 - `data/pinyin.json`：注音對照表（收錄章節後需依全文補齊）
 - `tools/parse_paste.py`：將複製的頁面文字轉入資料檔
+- `tools/add_modern.py`：填入現代漢語譯文
 - `tools/build_pages.py`：由資料生成 `index.html` 與 `01.html`–`20.html`
 - `js/app.js`、`style.css`：章節顯示、開關與樣式
