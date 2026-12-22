@@ -13,14 +13,17 @@ from parse_paste import DATA, SUP, bare
 
 def cut_at(body, chapter_text):
     """回傳注文中下一章起句的位置（含其前的引號）。"""
-    first = bare(re.split(r"[，。：；？！]", chapter_text)[0])[0]
+    # 「子曰」之類不能用來定位，取其後第一句
+    first = next(k for k in (bare(c)[0] for c in re.split(r"[，。：；？！「」『』]+", chapter_text))
+                 if k and k not in ("子曰", "曰", "孔子曰", "曾子曰"))
     flat, pos = bare(body)
     at = flat.find(first)
     assert at > 0, (first, body[:30])
     i = pos[at]
     while i > 0 and body[i - 1] in "「『":
         i -= 1
-    return i
+    lead = re.search(r"「?(?:子曰|曾子曰|孔子曰)：[「『]?$", body[:i])
+    return lead.start() if lead else i
 
 
 def slice_parts(parts, a, b):
