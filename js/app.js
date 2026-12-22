@@ -1,8 +1,8 @@
 (() => {
   const TOGGLES = [
-    { key: "notes", label: "注解" },
     { key: "modern", label: "現代文" },
     { key: "english", label: "英譯" },
+    { key: "notes", label: "注解" },
   ];
   const bookId = Number(document.body.dataset.book || 0);
   const pinyinBtn = document.getElementById("pinyinBtn");
