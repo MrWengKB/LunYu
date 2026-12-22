@@ -113,7 +113,7 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       };
-      pinyin = await get("data/pinyin.json");
+      pinyin = await get(document.body.dataset.pinyin || "data/pinyin.json");
       if (bookId) {
         const data = await get("data/analects.json");
         chapters = data.books.find((b) => b.id === bookId).chapters;

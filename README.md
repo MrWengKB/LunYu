@@ -17,4 +17,5 @@
 - `tools/parse_paste.py`：將複製的頁面文字轉入資料檔
 - `tools/add_modern.py`：填入現代漢語譯文
 - `tools/build_pages.py`：由資料生成 `index.html`、`01.html`–`20.html` 與凡例頁 `fanli.html`
+- `data/kongzi.json`、`data/kongzi-pinyin.json`：「孔子生平」頁（`kongzi.html`）的維基百科節錄、《史記·孔子世家》全文與注音
 - `js/app.js`、`style.css`：章節顯示、開關與樣式

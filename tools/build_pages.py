@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""由 data/analects.json 生成 index.html 與二十個篇頁（01.html–20.html）。"""
+"""由 data/analects.json、data/kongzi.json 生成首頁、二十個篇頁、孔子生平頁與凡例頁。"""
 import json
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,8 +19,10 @@ CONTROLS = """
     </div>"""
 
 
-def page(title, book, crumb, body, footer=FANLI_LINK, controls=CONTROLS, script=True):
+def page(title, book, crumb, body, footer=FANLI_LINK, controls=CONTROLS, script=True, pinyin=None):
     attr = f' data-book="{book}"' if book else ""
+    if pinyin:
+        attr += f' data-pinyin="{pinyin}"'
     js = '\n  <script src="js/app.js"></script>' if script else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -66,7 +69,8 @@ cards = "\n".join(
 home = f"""    <header class="page-header"><h1 class="home-title"><img src="img/title.svg" width="1539" height="763" alt="論語"></h1><p class="page-kicker">二十篇</p></header>
     <nav class="overview-grid" aria-label="篇目">
 {cards}
-    </nav>"""
+    </nav>
+    <a class="overview-card life-card" href="kongzi.html"><span class="card-num">維基百科 ·《史記·孔子世家》</span><span class="card-name">孔子生平</span></a>"""
 (ROOT / "index.html").write_text(page("論語", None, "論語 · 篇目", home), encoding="utf-8")
 
 for i, b in enumerate(BOOKS):
@@ -82,6 +86,33 @@ for i, b in enumerate(BOOKS):
     crumb = f'<a href="./">論語</a><span class="sep">›</span><strong>{b["title"]}</strong>'
     (ROOT / f'{b["id"]:02d}.html').write_text(page(f'{b["title"]} — 論語', b["id"], crumb, body, CREDIT + FANLI_LINK if b["chapters"] else FANLI_LINK), encoding="utf-8")
 
+# 孔子生平
+LIFE = json.loads((ROOT / "data/kongzi.json").read_text(encoding="utf-8"))
+WIKI_URL = "https://zh.wikipedia.org/zh-tw/%E5%AD%94%E5%AD%90"
+WIKI_OLD = f"https://zh.wikipedia.org/w/index.php?oldid={LIFE['wiki']['revid']}&amp;variant=zh-tw"
+CC = '<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>'
+TAGS = {"h2": "h3", "h3": "h4", "h4": "h5", "p": "p"}
+wiki = "\n".join(f"      <{TAGS[t]}>{escape(x, quote=False)}</{TAGS[t]}>" for t, x in LIFE["wiki"]["blocks"])
+shiji = "\n".join(
+    f'      <div class="shiji-para" id="p{n}"><span class="chapter-num">{n}</span><p class="chapter-text py">{escape(x, quote=False)}</p></div>'
+    for n, x in enumerate(LIFE["shiji"], 1)
+)
+body = f"""    <header class="page-header"><p class="page-kicker">維基百科 · 史記</p><h1 class="page-title">孔子生平</h1></header>
+    <nav class="jump" aria-label="本頁目次"><a class="ctrl-btn" href="#wiki">維基百科</a><a class="ctrl-btn" href="#shiji">史記·孔子世家</a></nav>
+    <section class="life-section wiki" id="wiki">
+      <h2>維基百科</h2>
+      <p class="source-note">節錄自中文維基百科<a href="{WIKI_URL}">〈孔子〉條目</a>（<a href="{WIKI_OLD}">所據版本</a>）首段及〈家世〉、〈生平〉兩節，已移除圖片與註腳，並校改個別文字。本節文字依 {CC} 授權。</p>
+{wiki}
+    </section>
+    <section class="life-section" id="shiji">
+      <h2>史記·孔子世家</h2>
+      <p class="source-note">漢司馬遷撰。文字錄自<a href="http://ctext.org/zh">中國哲學書電子化計劃</a>，段次依原頁。</p>
+{shiji}
+    </section>
+    <nav class="page-nav"><a class="nav-btn home" href="./">篇目</a></nav>"""
+crumb = '<a href="./">論語</a><span class="sep">›</span><strong>孔子生平</strong>'
+(ROOT / "kongzi.html").write_text(page("孔子生平 — 論語", None, crumb, body, FANLI_LINK, pinyin="data/kongzi-pinyin.json"), encoding="utf-8")
+
 # 凡例
 ITEMS = [
     ("底本", "以清代《武英殿十三經注疏》本《論語注疏》（三國魏何晏集解、北宋邢昺疏）為底本。文字錄自<a href=\"http://ctext.org/zh\">中國哲學書電子化計劃</a>，繁體，新式標點。原頁附有校記者，於該章原文下列出。"),
@@ -91,6 +122,9 @@ ITEMS = [
     ("現代文", "譯者未署名，出自中國哲學書電子化計劃網站。本站改正其中明顯錯字與部分誤譯，故與原頁不盡相同。"),
     ("英譯", "採用理雅各（James Legge）譯本，見 <cite>The Chinese Classics</cite> 第一卷（一八六一年）。文中人名等拼寫採現代漢語拼音，與原刊本不盡相同。"),
     ("字下注音", "以《通用規範漢字表》一級字表（三千五百字）為界，原文與篇名中一級字以外之字，於字下標注漢語拼音；注解、現代文不另注音。頂部「注音」開關預設開啟，可隨時關閉。"),
+    ("孔子生平", "首頁另設「孔子生平」一頁，先列維基百科所述，次列《史記·孔子世家》。兩者說法有出入處，各依其舊，不作統一。"),
+    ("孔子生平·維基百科", "節錄中文維基百科<a href=\"https://zh.wikipedia.org/zh-tw/%E5%AD%94%E5%AD%90\">〈孔子〉條目</a>首段及〈家世〉、〈生平〉兩節，採繁體，移除圖片與註腳，並校改個別文字。依 <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant\">CC BY-SA 4.0</a> 授權使用。"),
+    ("孔子生平·史記", "漢司馬遷《史記·孔子世家》全文八十五段，錄自<a href=\"http://ctext.org/zh\">中國哲學書電子化計劃</a>。原文中非一級字亦於字下注音。"),
     ("閱讀", "頂部 <code>A-</code>、<code>A+</code> 可縮放原文字級。各篇、各章皆有獨立網址（如 <code>01.html#c1</code> 為〈學而〉第一章），可直接收藏或分享。"),
     ("題圖與圖標", "首頁題圖「論語」及網頁圖標，集字自唐代李陽冰《千字文》篆書，摹描字形並修整邊緣而成。"),
 ]

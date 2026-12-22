@@ -69,6 +69,17 @@ rt { font-family: var(--sans); font-size: 0.48em; line-height: 1.15; color: var(
 .quote { color: var(--ink); }
 .panel .footnote, .footnote { font-size: 0.8rem; color: var(--subtle); }
 .site-footer { max-width: 780px; margin: 0 auto 1.25rem; padding: 0 1rem; text-align: center; font: 0.76rem var(--sans); color: var(--muted); }
+.life-card { margin-top: 0.75rem; align-items: center; }
+.jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
+.life-section { scroll-margin-top: 3.5rem; }
+.life-section h2 { margin: 2.2rem 0 0.4rem; text-align: center; font-size: 1.35rem; letter-spacing: 0.1em; color: var(--accent); }
+.wiki h3 { margin: 1.6rem 0 0.5rem; font-size: 1.15rem; }
+.wiki h4 { margin: 1.2rem 0 0.4rem; font-size: 1.02rem; color: var(--accent); }
+.wiki h5 { margin: 1rem 0 0.4rem; font-size: 0.95rem; color: var(--muted); }
+.wiki p { margin: 0 0 0.8rem; }
+.life-section .source-note { margin: 0 0 1.2rem; font: 0.76rem/1.7 var(--sans); color: var(--muted); }
+.shiji-para { padding: 0.6rem 0; border-bottom: 1px dashed var(--rule); scroll-margin-top: 3.5rem; }
+.shiji-para .chapter-text { margin-bottom: 0; }
 .fanli-list { margin: 0; padding-left: 1.5rem; font-size: 0.98rem; line-height: 1.95; }
 .fanli-list li { margin-bottom: 0.9rem; }
 .fanli-list code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; background: rgba(158, 42, 43, 0.08); padding: 0.1rem 0.35rem; border-radius: 4px; }
