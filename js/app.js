@@ -9,7 +9,7 @@
   let pinyin = {};
   let chapters = [];
   let showPinyin = true;
-  let fontScale = 1.32;
+  let fontScale = 1.98;
 
   const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -100,11 +100,11 @@
   });
 
   function scale(delta) {
-    fontScale = Math.min(2, Math.max(1, fontScale + delta));
+    fontScale = Math.min(3, Math.max(1.5, fontScale + delta));
     document.documentElement.style.setProperty("--text-size", fontScale.toFixed(2) + "rem");
   }
-  document.getElementById("fontDownBtn").addEventListener("click", () => scale(-0.12));
-  document.getElementById("fontUpBtn").addEventListener("click", () => scale(0.12));
+  document.getElementById("fontDownBtn").addEventListener("click", () => scale(-0.18));
+  document.getElementById("fontUpBtn").addEventListener("click", () => scale(0.18));
 
   async function init() {
     try {
