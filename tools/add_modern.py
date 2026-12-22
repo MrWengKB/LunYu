@@ -27,7 +27,8 @@ for n, (block, chapter) in enumerate(zip(blocks, chapters), 1):
     cells = [l.split("\t")[-1].strip() for l in block.split("\n")]
     original, modern = [c for c in cells if c and not c.endswith((":", "更多訊息"))][:2]
     assert key(original) == key(chapter["text"]), f"第 {n} 章原文不符"
-    chapter["modern"] = modern
+    # 現代文統一用標準繁體
+    chapter["modern"] = modern.translate(str.maketrans("衹麽衆", "只麼眾"))
 rows = ",\n".join("    " + json.dumps(b, ensure_ascii=False, separators=(",", ":")) for b in data["books"])
 DATA.write_text('{\n  "books": [\n' + rows + "\n  ]\n}\n", encoding="utf-8")
 print(len(chapters), "章")
