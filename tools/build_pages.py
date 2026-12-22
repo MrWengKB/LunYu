@@ -90,7 +90,6 @@ for i, b in enumerate(BOOKS):
 LIFE = json.loads((ROOT / "data/kongzi.json").read_text(encoding="utf-8"))
 WIKI_URL = "https://zh.wikipedia.org/zh-tw/%E5%AD%94%E5%AD%90"
 WIKI_OLD = f"https://zh.wikipedia.org/w/index.php?oldid={LIFE['wiki']['revid']}&amp;variant=zh-tw"
-CC = '<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>'
 TAGS = {"h2": "h3", "h3": "h4", "h4": "h5", "p": "p"}
 rows, toc = [], []
 for t, x in LIFE["wiki"]["blocks"]:
@@ -109,13 +108,13 @@ body = f"""    <header class="page-header"><p class="page-kicker">維基百科 �
     <nav class="jump" aria-label="本頁目次"><a class="ctrl-btn" href="#wiki">維基百科</a><a class="ctrl-btn" href="#shiji">史記·孔子世家</a></nav>
     <section class="life-section wiki" id="wiki">
       <h2>維基百科</h2>
-      <p class="source-note">節錄自中文維基百科<a href="{WIKI_URL}">〈孔子〉條目</a>（<a href="{WIKI_OLD}">所據版本</a>）序言及〈家世〉至〈崇拜〉等十三節，已移除資訊框、圖片與註腳，並校改個別文字。本節文字依 {CC} 授權。</p>
+      <p class="source-note">節錄自中文維基百科<a href="{WIKI_URL}" target="_blank" rel="noopener">〈孔子〉條目</a>（<a href="{WIKI_OLD}" target="_blank" rel="noopener">所據版本</a>）序言及〈家世〉至〈崇拜〉等十三節，已移除資訊框、圖片與註腳，並校改個別文字。本節文字依 CC BY-SA 4.0 授權（creativecommons.org/licenses/by-sa/4.0/）。</p>
       <nav class="wiki-toc" aria-label="維基百科分節">{toc}</nav>
 {wiki}
     </section>
     <section class="life-section" id="shiji">
       <h2>史記·孔子世家</h2>
-      <p class="source-note">漢司馬遷撰。文字錄自<a href="http://ctext.org/zh">中國哲學書電子化計劃</a>，段次依原頁。</p>
+      <p class="source-note">漢司馬遷撰。文字錄自中國哲學書電子化計劃（ctext.org），段次依原頁。</p>
 {shiji}
     </section>
     <nav class="page-nav"><a class="nav-btn home" href="./">篇目</a></nav>"""
