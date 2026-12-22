@@ -81,9 +81,7 @@ def parse(raw):
         for line in lines:
             m = HEAD.match(line)
             if m:
-                # 三家分章偶有不同（公冶長首兩章朱注合一；子罕末兩章注疏合一），
-                # 注疏編號須等於本章，或比本章少一
-                assert m[1] == "四書章句集注" or int(m[2]) in (n, n - 1), (n, line)
+                # 三家分章不盡相同（如〈鄉黨〉），頁面在哪一章下列出的注，就歸哪一章
                 source = "朱熹《四書章句集注》" if m[1] == "四書章句集注" else (
                     "《論語注疏》何晏集解" if m[3] == "1" else "《論語注疏》邢昺疏")
                 sections.append({"source": source, "body": "", "notes": []})
