@@ -114,7 +114,7 @@ body = f"""    <header class="page-header"><p class="page-kicker">維基百科 �
     </section>
     <section class="life-section" id="shiji">
       <h2>史記·孔子世家</h2>
-      <p class="source-note">漢司馬遷撰。文字錄自中國哲學書電子化計劃（ctext.org），段次依原頁。</p>
+      <p class="source-note">漢司馬遷撰。文字錄自<a href="https://ctext.org/shiji/kong-zi-shi-jia/zh" target="_blank" rel="noopener">中國哲學書電子化計劃</a>，段次依原頁。</p>
 {shiji}
     </section>
     <nav class="page-nav"><a class="nav-btn home" href="./">篇目</a></nav>"""
@@ -132,7 +132,7 @@ ITEMS = [
     ("字下注音", "以《通用規範漢字表》一級字表（三千五百字）為界，原文與篇名中一級字以外之字，於字下標注漢語拼音；注解、現代文不另注音。頂部「注音」開關預設開啟，可隨時關閉。"),
     ("孔子生平", "首頁另設「孔子生平」一頁，先列維基百科所述，次列《史記·孔子世家》。兩者說法有出入處，各依其舊，不作統一。"),
     ("孔子生平·維基百科", "節錄中文維基百科<a href=\"https://zh.wikipedia.org/zh-tw/%E5%AD%94%E5%AD%90\">〈孔子〉條目</a>序言及〈家世〉、〈生平〉、〈思想〉、〈教育〉、〈經學〉、〈文藝〉、〈宗教〉、〈個性為人〉、〈家庭〉、〈弟子〉、〈後裔〉、〈傳說〉、〈崇拜〉各節，採繁體，移除圖片與註腳，並校改個別文字。依 <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant\">CC BY-SA 4.0</a> 授權使用。"),
-    ("孔子生平·史記", "漢司馬遷《史記·孔子世家》全文八十五段，錄自<a href=\"http://ctext.org/zh\">中國哲學書電子化計劃</a>。原文中非一級字亦於字下注音。"),
+    ("孔子生平·史記", "漢司馬遷《史記·孔子世家》全文八十五段，錄自<a href=\"https://ctext.org/shiji/kong-zi-shi-jia/zh\">中國哲學書電子化計劃</a>。原文中非一級字亦於字下注音。"),
     ("閱讀", "頂部 <code>A-</code>、<code>A+</code> 可縮放原文字級。各篇、各章皆有獨立網址（如 <code>01.html#c1</code> 為〈學而〉第一章），可直接收藏或分享。"),
     ("題圖與圖標", "首頁題圖「論語」及網頁圖標，集字自唐代李陽冰《千字文》篆書，摹描字形並修整邊緣而成。"),
 ]
