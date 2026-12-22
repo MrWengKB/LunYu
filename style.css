@@ -26,6 +26,8 @@ a { color: var(--accent); text-decoration: none; }
 .content-wrap { max-width: 780px; width: calc(100% - 2rem); margin: 1.25rem auto; padding: 2rem 1.5rem 3rem; background: rgba(255, 252, 245, 0.72); border-radius: 10px; }
 .page-header { text-align: center; margin-bottom: 1.8rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
 .page-title { margin: 0; font-size: 2rem; letter-spacing: 0.18em; padding-left: 0.18em; }
+.home-title { margin: 0 0 0.5rem; line-height: 0; }
+.home-title img { width: min(16rem, 80%); height: auto; }
 .page-kicker { margin: 0; font-size: 0.88rem; color: var(--accent); letter-spacing: 0.12em; }
 
 .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; }

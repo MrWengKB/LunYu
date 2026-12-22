@@ -12,6 +12,7 @@
 ## 結構
 
 - `data/analects.json`：各篇章節，每章含 `text`、`notes`（出處與引文／注語分段）、`modern`、`english`
+- `img/title.svg`、`img/title.png`、`favicon.svg/png/ico`：題圖與圖示，描自李陽冰《千字文》集字
 - `data/pinyin.json`：注音對照表（收錄章節後需依全文補齊）
 - `tools/parse_paste.py`：將複製的頁面文字轉入資料檔
 - `tools/add_modern.py`：填入現代漢語譯文

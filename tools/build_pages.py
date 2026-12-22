@@ -20,7 +20,9 @@ def page(title, book, crumb, body, footer=""):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content="《論語》二十篇繁體中文閱讀網站，非一級字附漢語拼音。">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LVJJ4GY9FC"></script>
   <script>
@@ -58,7 +60,7 @@ cards = "\n".join(
     f'      <a class="overview-card" href="{b["id"]:02d}.html"><span class="card-num">第 {b["id"]} 篇</span><span class="card-name py">{b["title"]}</span></a>'
     for b in BOOKS
 )
-home = f"""    <header class="page-header"><h1 class="page-title">論語</h1><p class="page-kicker">二十篇</p></header>
+home = f"""    <header class="page-header"><h1 class="home-title"><img src="img/title.svg" width="1539" height="763" alt="論語"></h1><p class="page-kicker">二十篇</p></header>
     <nav class="overview-grid" aria-label="篇目">
 {cards}
     </nav>"""
