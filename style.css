@@ -69,3 +69,6 @@ rt { font-family: var(--sans); font-size: 0.48em; line-height: 1.15; color: var(
 .quote { color: var(--ink); }
 .panel .footnote, .footnote { font-size: 0.8rem; color: var(--subtle); }
 .site-footer { max-width: 780px; margin: 0 auto 1.25rem; padding: 0 1rem; text-align: center; font: 0.76rem var(--sans); color: var(--muted); }
+.fanli-list { margin: 0; padding-left: 1.5rem; font-size: 0.98rem; line-height: 1.95; }
+.fanli-list li { margin-bottom: 0.9rem; }
+.fanli-list code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; background: rgba(158, 42, 43, 0.08); padding: 0.1rem 0.35rem; border-radius: 4px; }

@@ -7,12 +7,20 @@ ROOT = Path(__file__).resolve().parent.parent
 BOOKS = json.loads((ROOT / "data/analects.json").read_text(encoding="utf-8"))["books"]
 
 
-CREDIT = """
-  <footer class="site-footer">原文與注疏錄自<a href="http://ctext.org/zh">中國哲學書電子化計劃</a>；現代文：中國哲學書電子化計劃網站（本站有校改）；英譯：James Legge, <cite>The Chinese Classics</cite>, Vol. 1 (1861)。</footer>"""
+CREDIT = """原文與注疏錄自<a href="http://ctext.org/zh">中國哲學書電子化計劃</a>；現代文：中國哲學書電子化計劃網站（本站有校改）；英譯：James Legge, <cite>The Chinese Classics</cite>, Vol. 1 (1861)。<br>"""
+FANLI_LINK = '<a href="fanli.html">凡例</a>'
+
+CONTROLS = """
+    <div class="topbar-controls">
+      <button type="button" class="ctrl-btn active" id="pinyinBtn" aria-pressed="true">注音</button>
+      <button type="button" class="ctrl-btn" id="fontDownBtn" title="縮小字體">A-</button>
+      <button type="button" class="ctrl-btn" id="fontUpBtn" title="放大字體">A+</button>
+    </div>"""
 
 
-def page(title, book, crumb, body, footer=""):
+def page(title, book, crumb, body, footer=FANLI_LINK, controls=CONTROLS, script=True):
     attr = f' data-book="{book}"' if book else ""
+    js = '\n  <script src="js/app.js"></script>' if script else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -34,17 +42,12 @@ def page(title, book, crumb, body, footer=""):
 </head>
 <body{attr}>
   <header class="topbar">
-    <div class="breadcrumb">{crumb}</div>
-    <div class="topbar-controls">
-      <button type="button" class="ctrl-btn active" id="pinyinBtn" aria-pressed="true">注音</button>
-      <button type="button" class="ctrl-btn" id="fontDownBtn" title="縮小字體">A-</button>
-      <button type="button" class="ctrl-btn" id="fontUpBtn" title="放大字體">A+</button>
-    </div>
+    <div class="breadcrumb">{crumb}</div>{controls}
   </header>
   <main class="content-wrap">
 {body}
-  </main>{footer}
-  <script src="js/app.js"></script>
+  </main>
+  <footer class="site-footer">{footer}</footer>{js}
 </body>
 </html>
 """
@@ -77,4 +80,26 @@ for i, b in enumerate(BOOKS):
       {nav(nxt, "下一篇 →", "next")}
     </nav>"""
     crumb = f'<a href="./">論語</a><span class="sep">›</span><strong>{b["title"]}</strong>'
-    (ROOT / f'{b["id"]:02d}.html').write_text(page(f'{b["title"]} — 論語', b["id"], crumb, body, CREDIT if b["chapters"] else ""), encoding="utf-8")
+    (ROOT / f'{b["id"]:02d}.html').write_text(page(f'{b["title"]} — 論語', b["id"], crumb, body, CREDIT + FANLI_LINK if b["chapters"] else FANLI_LINK), encoding="utf-8")
+
+# 凡例
+ITEMS = [
+    ("底本", "以清代《武英殿十三經注疏》本《論語注疏》（三國魏何晏集解、北宋邢昺疏）為底本。文字錄自<a href=\"http://ctext.org/zh\">中國哲學書電子化計劃</a>，繁體，新式標點。原頁附有校記者，於該章原文下列出。"),
+    ("篇章", "全書二十篇。首頁列篇目，每篇獨立成頁，列出該篇各章原文；點選一章，即進入該章，可逐章前後翻閱。各篇內容陸續收錄，尚未收錄者暫只列篇名。"),
+    ("三項開關", "每章原文下設「現代文」「英譯」「注解」三個開關，預設收合，點按展開；換章後恢復收合。"),
+    ("注解", "依次收錄南宋朱熹《四書章句集注》、何晏《論語集解》及邢昺《論語注疏》之疏文。朱注與何晏集解中所引原文加粗另起，以便對照；邢疏依原文照錄。原頁之校勘附註列於各家之末。朱熹分章間有與注疏本不同者，本站章次以注疏本為準。"),
+    ("現代文", "譯者未署名，出自中國哲學書電子化計劃網站。本站改正其中明顯錯字與部分誤譯，故與原頁不盡相同。"),
+    ("英譯", "採用理雅各（James Legge）譯本，見 <cite>The Chinese Classics</cite> 第一卷（一八六一年）。文中人名等拼寫採現代漢語拼音，與原刊本不盡相同。"),
+    ("字下注音", "以《通用規範漢字表》一級字表（三千五百字）為界，原文與篇名中一級字以外之字，於字下標注漢語拼音；注解、現代文不另注音。頂部「注音」開關預設開啟，可隨時關閉。"),
+    ("閱讀", "頂部 <code>A-</code>、<code>A+</code> 可縮放原文字級。各篇、各章皆有獨立網址（如 <code>01.html#c1</code> 為〈學而〉第一章），可直接收藏或分享。"),
+    ("題圖與圖標", "首頁題圖「論語」及網頁圖標，集字自唐代李陽冰《千字文》篆書，摹描字形並修整邊緣而成。"),
+]
+items = "\n".join(f"      <li><b>{k}。</b>{v}</li>" for k, v in ITEMS)
+body = f"""    <header class="page-header"><p class="page-kicker">編輯體例說明</p><h1 class="page-title">凡例</h1></header>
+    <ol class="fanli-list">
+{items}
+    </ol>"""
+crumb = '<a href="./">論語</a><span class="sep">›</span><strong>凡例</strong>'
+back = """
+    <div class="topbar-controls"><a class="ctrl-btn" href="./">返回篇目</a></div>"""
+(ROOT / "fanli.html").write_text(page("凡例 — 論語", None, crumb, body, '<a href="./">返回篇目</a>', back, False), encoding="utf-8")

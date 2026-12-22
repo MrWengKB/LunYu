@@ -16,5 +16,5 @@
 - `data/pinyin.json`：注音對照表（收錄章節後需依全文補齊）
 - `tools/parse_paste.py`：將複製的頁面文字轉入資料檔
 - `tools/add_modern.py`：填入現代漢語譯文
-- `tools/build_pages.py`：由資料生成 `index.html` 與 `01.html`–`20.html`
+- `tools/build_pages.py`：由資料生成 `index.html`、`01.html`–`20.html` 與凡例頁 `fanli.html`
 - `js/app.js`、`style.css`：章節顯示、開關與樣式
