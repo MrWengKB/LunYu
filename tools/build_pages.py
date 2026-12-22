@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""由 data/analects.json、data/kongzi.json 生成首頁、二十個篇頁、孔子生平頁與凡例頁。"""
+"""由 data/analects.json、data/kongzi.json、data/about.json 生成首頁、二十個篇頁、關於《論語》頁、孔子生平頁與凡例頁。"""
 import json
 from html import escape
 from pathlib import Path
@@ -70,6 +70,7 @@ home = f"""    <header class="page-header"><h1 class="home-title"><img src="img/
     <nav class="overview-grid" aria-label="篇目">
 {cards}
     </nav>
+    <a class="overview-card life-card" href="about.html"><span class="card-num">維基百科</span><span class="card-name">關於《論語》</span></a>
     <a class="overview-card life-card" href="kongzi.html"><span class="card-num">維基百科 ·《史記·孔子世家》</span><span class="card-name">孔子生平</span></a>"""
 (ROOT / "index.html").write_text(page("論語", None, "論語 · 篇目", home), encoding="utf-8")
 
@@ -85,6 +86,33 @@ for i, b in enumerate(BOOKS):
     </nav>"""
     crumb = f'<a href="./">論語</a><span class="sep">›</span><strong>{b["title"]}</strong>'
     (ROOT / f'{b["id"]:02d}.html').write_text(page(f'{b["title"]} — 論語', b["id"], crumb, body, CREDIT + FANLI_LINK if b["chapters"] else FANLI_LINK), encoding="utf-8")
+
+# 關於《論語》
+ABOUT = json.loads((ROOT / "data/about.json").read_text(encoding="utf-8"))
+ABOUT_URL = "https://zh.wikipedia.org/zh-tw/%E8%AE%BA%E8%AF%AD"
+rows, toc = [], ['<a href="#a0">序言</a>']
+for t, x in ABOUT["blocks"]:
+    if t in ("ol", "ul"):
+        start = ' start="21"' if x[0].startswith("知道") else ""
+        items = "".join(f"<li>{escape(v, quote=False)}</li>" for v in x)
+        rows.append(f"      <{t}{start}>{items}</{t}>")
+    elif t == "h2":
+        rows.append(f'      <h3 id="a{len(toc)}">{escape(x, quote=False)}</h3>')
+        toc.append(f'<a href="#a{len(toc)}">{escape(x, quote=False)}</a>')
+    else:
+        tag = "h4" if t == "h3" else "p"
+        rows.append(f"      <{tag}>{escape(x, quote=False)}</{tag}>")
+body = f"""    <header class="page-header"><p class="page-kicker">維基百科</p><h1 class="page-title">關於《論語》</h1></header>
+    <section class="life-section wiki" id="a0">
+      <p class="source-note">節錄自中文維基百科<a href="{ABOUT_URL}" target="_blank" rel="noopener">〈論語〉條目</a>序言及〈流傳〉、〈結構〉、〈著名注疏〉、〈考古發現〉各節，已移除資訊框、圖片與註腳，並校改個別文字。本頁文字依 CC BY-SA 4.0 授權（creativecommons.org/licenses/by-sa/4.0/）。</p>
+      <nav class="wiki-toc" aria-label="本頁分節">{"".join(toc)}</nav>
+{chr(10).join(rows)}
+    </section>
+    <nav class="page-nav"><a class="nav-btn home" href="./">篇目</a></nav>"""
+crumb = '<a href="./">論語</a><span class="sep">›</span><strong>關於《論語》</strong>'
+back = """
+    <div class="topbar-controls"><a class="ctrl-btn" href="./">返回篇目</a></div>"""
+(ROOT / "about.html").write_text(page("關於《論語》 — 論語", None, crumb, body, FANLI_LINK, back, False), encoding="utf-8")
 
 # 孔子生平
 LIFE = json.loads((ROOT / "data/kongzi.json").read_text(encoding="utf-8"))
@@ -129,6 +157,7 @@ ITEMS = [
     ("現代文", "譯者未署名，出自中國哲學書電子化計劃網站。本站改正其中明顯錯字與部分誤譯，故與原頁不盡相同。"),
     ("英譯", "採用理雅各（James Legge）譯本，見 <cite>The Chinese Classics</cite> 第一卷（一八六一年）。文中人名等拼寫採現代漢語拼音，與原刊本不盡相同。"),
     ("字下注音", "以《通用規範漢字表》一級字表（三千五百字）為界，原文與篇名中一級字以外之字，於字下標注漢語拼音；注解、現代文不另注音。頂部「注音」開關預設開啟，可隨時關閉。"),
+    ("關於《論語》", "首頁另設「關於《論語》」一頁，節錄中文維基百科<a href=\"https://zh.wikipedia.org/zh-tw/%E8%AE%BA%E8%AF%AD\" target=\"_blank\" rel=\"noopener\">〈論語〉條目</a>序言及〈流傳〉、〈結構〉、〈著名注疏〉、〈考古發現〉各節，採繁體，移除資訊框、圖片與註腳，並校改個別文字。依 CC BY-SA 4.0 授權使用。"),
     ("孔子生平", "首頁另設「孔子生平」一頁，先列維基百科所述，次列《史記·孔子世家》。兩者說法有出入處，各依其舊，不作統一。"),
     ("孔子生平·維基百科", "節錄中文維基百科<a href=\"https://zh.wikipedia.org/zh-tw/%E5%AD%94%E5%AD%90\">〈孔子〉條目</a>序言及〈家世〉、〈生平〉、〈思想〉、〈教育〉、〈經學〉、〈文藝〉、〈宗教〉、〈個性為人〉、〈家庭〉、〈弟子〉、〈後裔〉、〈傳說〉、〈崇拜〉各節，採繁體，移除圖片與註腳，並校改個別文字。依 <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant\">CC BY-SA 4.0</a> 授權使用。"),
     ("孔子生平·史記", "漢司馬遷《史記·孔子世家》全文八十五段，錄自<a href=\"https://ctext.org/shiji/kong-zi-shi-jia/zh\">中國哲學書電子化計劃</a>。原文中非一級字亦於字下注音。"),
