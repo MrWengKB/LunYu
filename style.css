@@ -73,6 +73,8 @@ rt { font-family: var(--sans); font-size: 0.48em; line-height: 1.15; color: var(
 .jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
 .life-section { scroll-margin-top: 3.5rem; }
 .life-section h2 { margin: 2.2rem 0 0.4rem; text-align: center; font-size: 1.35rem; letter-spacing: 0.1em; color: var(--accent); }
+.wiki-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.9rem; margin: 0 0 1.4rem; padding: 0.6rem 0.8rem; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 8px; font-size: 0.9rem; }
+.wiki h3[id] { scroll-margin-top: 3.5rem; }
 .wiki h3 { margin: 1.6rem 0 0.5rem; font-size: 1.15rem; }
 .wiki h4 { margin: 1.2rem 0 0.4rem; font-size: 1.02rem; color: var(--accent); }
 .wiki h5 { margin: 1rem 0 0.4rem; font-size: 0.95rem; color: var(--muted); }

@@ -92,7 +92,15 @@ WIKI_URL = "https://zh.wikipedia.org/zh-tw/%E5%AD%94%E5%AD%90"
 WIKI_OLD = f"https://zh.wikipedia.org/w/index.php?oldid={LIFE['wiki']['revid']}&amp;variant=zh-tw"
 CC = '<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>'
 TAGS = {"h2": "h3", "h3": "h4", "h4": "h5", "p": "p"}
-wiki = "\n".join(f"      <{TAGS[t]}>{escape(x, quote=False)}</{TAGS[t]}>" for t, x in LIFE["wiki"]["blocks"])
+rows, toc = [], []
+for t, x in LIFE["wiki"]["blocks"]:
+    anchor = ""
+    if t == "h2":
+        anchor = f' id="w{len(toc) + 1}"'
+        toc.append(f'<a href="#w{len(toc) + 1}">{escape(x, quote=False)}</a>')
+    rows.append(f"      <{TAGS[t]}{anchor}>{escape(x, quote=False)}</{TAGS[t]}>")
+wiki = "\n".join(rows)
+toc = "".join(toc)
 shiji = "\n".join(
     f'      <div class="shiji-para" id="p{n}"><span class="chapter-num">{n}</span><p class="chapter-text py">{escape(x, quote=False)}</p></div>'
     for n, x in enumerate(LIFE["shiji"], 1)
@@ -101,7 +109,8 @@ body = f"""    <header class="page-header"><p class="page-kicker">維基百科 �
     <nav class="jump" aria-label="本頁目次"><a class="ctrl-btn" href="#wiki">維基百科</a><a class="ctrl-btn" href="#shiji">史記·孔子世家</a></nav>
     <section class="life-section wiki" id="wiki">
       <h2>維基百科</h2>
-      <p class="source-note">節錄自中文維基百科<a href="{WIKI_URL}">〈孔子〉條目</a>（<a href="{WIKI_OLD}">所據版本</a>）首段及〈家世〉、〈生平〉兩節，已移除圖片與註腳，並校改個別文字。本節文字依 {CC} 授權。</p>
+      <p class="source-note">節錄自中文維基百科<a href="{WIKI_URL}">〈孔子〉條目</a>（<a href="{WIKI_OLD}">所據版本</a>）序言及〈家世〉至〈崇拜〉等十三節，已移除資訊框、圖片與註腳，並校改個別文字。本節文字依 {CC} 授權。</p>
+      <nav class="wiki-toc" aria-label="維基百科分節">{toc}</nav>
 {wiki}
     </section>
     <section class="life-section" id="shiji">
@@ -123,7 +132,7 @@ ITEMS = [
     ("英譯", "採用理雅各（James Legge）譯本，見 <cite>The Chinese Classics</cite> 第一卷（一八六一年）。文中人名等拼寫採現代漢語拼音，與原刊本不盡相同。"),
     ("字下注音", "以《通用規範漢字表》一級字表（三千五百字）為界，原文與篇名中一級字以外之字，於字下標注漢語拼音；注解、現代文不另注音。頂部「注音」開關預設開啟，可隨時關閉。"),
     ("孔子生平", "首頁另設「孔子生平」一頁，先列維基百科所述，次列《史記·孔子世家》。兩者說法有出入處，各依其舊，不作統一。"),
-    ("孔子生平·維基百科", "節錄中文維基百科<a href=\"https://zh.wikipedia.org/zh-tw/%E5%AD%94%E5%AD%90\">〈孔子〉條目</a>首段及〈家世〉、〈生平〉兩節，採繁體，移除圖片與註腳，並校改個別文字。依 <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant\">CC BY-SA 4.0</a> 授權使用。"),
+    ("孔子生平·維基百科", "節錄中文維基百科<a href=\"https://zh.wikipedia.org/zh-tw/%E5%AD%94%E5%AD%90\">〈孔子〉條目</a>序言及〈家世〉、〈生平〉、〈思想〉、〈教育〉、〈經學〉、〈文藝〉、〈宗教〉、〈個性為人〉、〈家庭〉、〈弟子〉、〈後裔〉、〈傳說〉、〈崇拜〉各節，採繁體，移除圖片與註腳，並校改個別文字。依 <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant\">CC BY-SA 4.0</a> 授權使用。"),
     ("孔子生平·史記", "漢司馬遷《史記·孔子世家》全文八十五段，錄自<a href=\"http://ctext.org/zh\">中國哲學書電子化計劃</a>。原文中非一級字亦於字下注音。"),
     ("閱讀", "頂部 <code>A-</code>、<code>A+</code> 可縮放原文字級。各篇、各章皆有獨立網址（如 <code>01.html#c1</code> 為〈學而〉第一章），可直接收藏或分享。"),
     ("題圖與圖標", "首頁題圖「論語」及網頁圖標，集字自唐代李陽冰《千字文》篆書，摹描字形並修整邊緣而成。"),
