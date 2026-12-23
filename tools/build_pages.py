@@ -40,7 +40,7 @@ def page(title, book, crumb, body, footer=FANLI_LINK, controls=CONTROLS, script=
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
     gtag('js', new Date());
-    gtag('config', 'G-LVJJ4GY9FC');
+    window['ga-disable-' + (location.hostname.endsWith('mrwengkb.com') ? 'G-LVJJ4GY9FC' : 'G-LTPG53P95H')] = true;gtag('config', 'G-LVJJ4GY9FC');
   </script>
 </head>
 <body{attr}>
